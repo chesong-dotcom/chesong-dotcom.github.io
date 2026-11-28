@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko" class="at-door" data-no-rug>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>문채송 포트폴리오</title>
+<meta name="description" content="익숙한 방식을 바꿔, 다른 결과를 만듭니다. 문채송 마케팅 포트폴리오." />
+<!-- 처음엔 현관문만 보이고, 문을 열고 들어가면 방(main3d.js)과 About·Work·Song AI가 나옵니다.
+     겉모습은 room.css 위에 skin.css(픽셀 스킨)를 덮어씁니다. 시작점: start.js -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet" />
+<!-- 한글까지 있는 픽셀 글꼴 (Galmuri, OFL) : 큰 숫자 "2,000명" 같은 곳에 -->
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-Dv_PoWHg.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BrVfq_k5.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-B0bmcYEa.css">
+</head>
+<body>
+  <!-- ===== 사이트 본문 (문을 열고 들어오면 보임) ===== -->
+  <header class="nav">
+    <a href="/" class="logo" data-home aria-label="Home, 처음 화면으로">home</a>
+    <nav>
+      <a href="#work" data-go="work" data-scramble>work</a>
+      <button type="button" data-go="about" data-scramble>about</button>
+      <button type="button" data-go="ask" class="nav-ask" aria-label="Ask Song AI" data-scramble>ask song ai</button>
+    </nav>
+  </header>
+
+  <section class="scene" aria-label="Song의 방">
+    <svg id="room" role="img" aria-label="책상에 앉아 있는 Song의 방"></svg>
+    <div class="intro">
+      <p class="intro-name">Chesong Moon</p>
+      <p class="intro-line"><span>익숙한 방식을 바꿔 결과를 만드는 문채송의 방입니다.</span><br /><span>방 안을 스크롤 또는 클릭하며 둘러보세요.</span></p>
+    </div>
+    <div class="screen-fill" aria-hidden="true"></div>
+  </section>
+
+  <section id="work" class="work"></section>
+
+  <aside class="panel" id="panel" hidden aria-live="polite">
+    <button type="button" class="panel-close" aria-label="닫기">×</button>
+    <div class="panel-body about-body" data-panel="about" hidden></div>
+    <div class="panel-body ask-body" data-panel="ask" hidden></div>
+  </aside>
+
+  <!-- ===== 문 (처음 화면, 들어가면 사라짐) ===== -->
+  <section id="door" aria-label="현관문">
+    <div class="door-top"><span>home</span><nav><span>work</span><span>about</span><span>ask song ai</span></nav></div>
+    <div id="doorStage" role="button" tabindex="0" aria-label="문 두드리기 (Enter)"></div>
+  </section>
+  <canvas id="blocks"></canvas>
+  <p class="status" id="status">door: closed · knock 0/2</p>
+  <div id="cursor" aria-hidden="true"></div>
+
+</body>
+</html>
